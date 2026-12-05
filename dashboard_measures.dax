@@ -1,0 +1,8 @@
+-- In Power BI, create these measures after importing hr_data.csv.
+Employee Count = DISTINCTCOUNT(HR[employee_id])
+Average Salary = AVERAGE(HR[monthly_salary])
+Average Experience = AVERAGE(HR[experience_years])
+Average Performance = AVERAGE(HR[performance_rating])
+Average Training Hours = AVERAGE(HR[training_hours])
+Attrition Count = CALCULATE([Employee Count], HR[attrition] = "Yes")
+Attrition Rate = DIVIDE([Attrition Count], [Employee Count], 0)
